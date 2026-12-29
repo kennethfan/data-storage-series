@@ -6,7 +6,8 @@
 - 系列总纲：[00-系列总纲.md](./00-系列总纲.md)
 - 第 1 篇（开篇）：[海量数据与高并发：数据存储产品的 8 种扩展思路](./01-海量数据与高并发.md) · [公众号 HTML](./01-海量数据与高并发.html)
 - 第 2 篇：[分片与路由：从 Range、Hash 到一致性哈希](./02-分片与路由.md) · [公众号 HTML](./02-分片与路由.html)
-- 当前进度：**2/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字；共 16 张内容配图 + 2 张封面）
+- 第 3 篇：[副本与共识：主从、多主、无主到 Raft/Paxos](./03-副本与共识.md) · [公众号 HTML](./03-副本与共识.html)
+- 当前进度：**3/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字；共 24 张内容配图 + 3 张封面）
 - 日期：2026-12-30
 - 在线：<https://kennethfan.github.io/data-storage-series/>
 
@@ -25,10 +26,14 @@ data-storage-series/
 ├── 02-分片与路由.md
 ├── 02-分片与路由.html
 ├── 02-分片与路由-figs/             # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
+├── 03-副本与共识.src.md
+├── 03-副本与共识.md
+├── 03-副本与共识.html
+├── 03-副本与共识-figs/             # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
 ├── mobile_fig.py                  # 手机版 560px 竖排单栏配图公共库
-├── gen_01_figs.py / gen_02_figs.py        # 生成各篇 8 张内容配图
-├── gen_01_cover.py / gen_02_cover.py      # 生成封面（1880x800，另存 1080 宽）
-├── build_01_html.py / build_02_html.py    # 由 .md 生成 .html
+├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py        # 生成各篇 8 张内容配图
+├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py      # 生成封面（1880x800，另存 1080 宽）
+├── build_01_html.py / build_02_html.py / build_03_html.py    # 由 .md 生成 .html
 ├── index.html                     # 入口页（跳转到 00-索引.html）
 └── .nojekyll                      # GitHub Pages 配置
 ```
@@ -39,13 +44,13 @@ data-storage-series/
 cd /Users/kenneth/agent/article/data-storage-series
 
 # 1. 内容配图（Chrome + Pillow）
-python3 gen_01_figs.py && python3 gen_02_figs.py
+python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py
 
 # 2. 封面
-python3 gen_01_cover.py && python3 gen_02_cover.py
+python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py
 
 # 3. 公众号 HTML
-python3 build_01_html.py && python3 build_02_html.py
+python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py
 ```
 
 配图规格沿用仓库约定：逻辑画布宽 560px、竖排单栏、正文 18–20px；Chrome 以 2x 渲染为 PNG，再缩到 1080 宽并输出 `web/*.jpg`。
@@ -72,7 +77,18 @@ python3 build_01_html.py && python3 build_02_html.py
 7. `fig7-rebalance-route.png` — 再平衡与路由过期纠正
 8. `fig8-route-select.png` — 四种路由方式怎么选
 
+## 第 3 篇的 8 张配图
+
+1. `fig1-replica-overview.png` — 副本的收益、代价与核心问题
+2. `fig2-models.png` — 三种复制模型：主从、多主、无主
+3. `fig3-sync-modes.png` — 复制方式：同步、半同步、异步与多数派
+4. `fig4-raft-sequence.png` — Raft 选举与日志复制时序（3 节点）
+5. `fig5-partition.png` — 网络分区与脑裂
+6. `fig6-consistency-read.png` — 一致性读：leader / lease / follower / 快照
+7. `fig7-placement-ec.png` — 副本放置与纠删码
+8. `fig8-kafka-isr.png` — Kafka ISR 与 acks
+
 ## 口径说明
 
 - 本文系列机制为主、产品对照为辅，不锁定单个源码版本；涉及产品默认值/参数时只作示意，具体以对应版本文档为准。
-- 后续计划：副本与共识、存储引擎、缓存、异步削峰、弹性调度、冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。
+- 后续计划：存储引擎、缓存、异步削峰、弹性调度、冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。

@@ -8,7 +8,8 @@
 - 第 2 篇：[分片与路由：从 Range、Hash 到一致性哈希](./02-分片与路由.md) · [公众号 HTML](./02-分片与路由.html)
 - 第 3 篇：[副本与共识：主从、多主、无主到 Raft/Paxos](./03-副本与共识.md) · [公众号 HTML](./03-副本与共识.html)
 - 第 4 篇：[存储引擎：B+ 树、LSM 树与列存](./04-存储引擎.md) · [公众号 HTML](./04-存储引擎.html)
-- 当前进度：**4/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字、04 约 5809 中文字；共 32 张内容配图 + 4 张封面）
+- 第 5 篇：[缓存与高并发：多级缓存、热点与一致性](./05-缓存与高并发.md) · [公众号 HTML](./05-缓存与高并发.html)
+- 当前进度：**5/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字、04 约 5809 中文字、05 约 5749 中文字；共 40 张内容配图 + 5 张封面）
 - 日期：2026-12-30
 - 在线：<https://kennethfan.github.io/data-storage-series/>
 
@@ -35,10 +36,14 @@ data-storage-series/
 ├── 04-存储引擎.md
 ├── 04-存储引擎.html
 ├── 04-存储引擎-figs/             # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
+├── 05-缓存与高并发.src.md
+├── 05-缓存与高并发.md
+├── 05-缓存与高并发.html
+├── 05-缓存与高并发-figs/         # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
 ├── mobile_fig.py                  # 手机版 560px 竖排单栏配图公共库
-├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py / gen_04_figs.py        # 生成各篇 8 张内容配图
-├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py / gen_04_cover.py      # 生成封面（1880x800，另存 1080 宽）
-├── build_01_html.py / build_02_html.py / build_03_html.py / build_04_html.py    # 由 .md 生成 .html
+├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py / gen_04_figs.py / gen_05_figs.py        # 生成各篇 8 张内容配图
+├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py / gen_04_cover.py / gen_05_cover.py      # 生成封面（1880x800，另存 1080 宽）
+├── build_01_html.py / build_02_html.py / build_03_html.py / build_04_html.py / build_05_html.py    # 由 .md 生成 .html
 ├── index.html                     # 入口页（跳转到 00-索引.html）
 └── .nojekyll                      # GitHub Pages 配置
 ```
@@ -49,13 +54,13 @@ data-storage-series/
 cd /Users/kenneth/agent/article/data-storage-series
 
 # 1. 内容配图（Chrome + Pillow）
-python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py && python3 gen_04_figs.py
+python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py && python3 gen_04_figs.py && python3 gen_05_figs.py
 
 # 2. 封面
-python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py && python3 gen_04_cover.py
+python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py && python3 gen_04_cover.py && python3 gen_05_cover.py
 
 # 3. 公众号 HTML
-python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py && python3 build_04_html.py
+python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py && python3 build_04_html.py && python3 build_05_html.py
 ```
 
 配图规格沿用仓库约定：逻辑画布宽 560px、竖排单栏、正文 18–20px；Chrome 以 2x 渲染为 PNG，再缩到 1080 宽并输出 `web/*.jpg`。
@@ -104,7 +109,18 @@ python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py
 7. `fig7-wal-recovery.png` — WAL、checkpoint 与崩溃恢复
 8. `fig8-engine-select.png` — 引擎选型决策树
 
+## 第 5 篇的 8 张配图
+
+1. `fig1-cache-levels.png` — 多级缓存层级
+2. `fig2-read-path.png` — 读路径与回源
+3. `fig3-cache-problems.png` — 穿透、击穿、雪崩
+4. `fig4-consistency-seq.png` — Cache Aside 与时序竞态
+5. `fig5-write-path.png` — 高并发写：批量、group commit、异步削峰
+6. `fig6-hotkey.png` — 热点治理：读热点与写热点
+7. `fig7-protection.png` — 限流、背压、隔离、熔断与降级
+8. `fig8-cache-select.png` — 缓存方案选型
+
 ## 口径说明
 
 - 本文系列机制为主、产品对照为辅，不锁定单个源码版本；涉及产品默认值/参数时只作示意，具体以对应版本文档为准。
-- 后续计划：缓存与高并发、异步削峰、弹性调度、冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。
+- 后续计划：异步削峰、弹性调度、冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。

@@ -11,7 +11,8 @@
 - 第 5 篇：[缓存与高并发：多级缓存、热点与一致性](./05-缓存与高并发.md) · [公众号 HTML](./05-缓存与高并发.html)
 - 第 6 篇：[异步与削峰：队列、批量、背压与限流](./06-异步与削峰.md) · [公众号 HTML](./06-异步与削峰.html)
 - 第 7 篇：[弹性与再平衡：分裂、迁移、调度与流控](./07-弹性与再平衡.md) · [公众号 HTML](./07-弹性与再平衡.html)
-- 当前进度：**7/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字、04 约 5809 中文字、05 约 5749 中文字、06 约 5681 中文字、07 约 5796 中文字；共 56 张内容配图 + 7 张封面）
+- 第 8 篇：[冷热分层与成本：TTL、压缩、归档与 EC](./08-冷热分层与成本.md) · [公众号 HTML](./08-冷热分层与成本.html)
+- 当前进度：**8/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字、04 约 5809 中文字、05 约 5749 中文字、06 约 5681 中文字、07 约 5796 中文字、08 约 5809 中文字；共 64 张内容配图 + 8 张封面）
 - 日期：2026-12-30
 - 在线：<https://kennethfan.github.io/data-storage-series/>
 
@@ -50,10 +51,14 @@ data-storage-series/
 ├── 07-弹性与再平衡.md
 ├── 07-弹性与再平衡.html
 ├── 07-弹性与再平衡-figs/         # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
+├── 08-冷热分层与成本.src.md
+├── 08-冷热分层与成本.md
+├── 08-冷热分层与成本.html
+├── 08-冷热分层与成本-figs/       # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
 ├── mobile_fig.py                  # 手机版 560px 竖排单栏配图公共库
-├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py / gen_04_figs.py / gen_05_figs.py / gen_06_figs.py / gen_07_figs.py        # 生成各篇 8 张内容配图
-├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py / gen_04_cover.py / gen_05_cover.py / gen_06_cover.py / gen_07_cover.py      # 生成封面（1880x800，另存 1080 宽）
-├── build_01_html.py / build_02_html.py / build_03_html.py / build_04_html.py / build_05_html.py / build_06_html.py / build_07_html.py    # 由 .md 生成 .html
+├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py / gen_04_figs.py / gen_05_figs.py / gen_06_figs.py / gen_07_figs.py / gen_08_figs.py        # 生成各篇 8 张内容配图
+├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py / gen_04_cover.py / gen_05_cover.py / gen_06_cover.py / gen_07_cover.py / gen_08_cover.py      # 生成封面（1880x800，另存 1080 宽）
+├── build_01_html.py / build_02_html.py / build_03_html.py / build_04_html.py / build_05_html.py / build_06_html.py / build_07_html.py / build_08_html.py    # 由 .md 生成 .html
 ├── index.html                     # 入口页（跳转到 00-索引.html）
 └── .nojekyll                      # GitHub Pages 配置
 ```
@@ -64,13 +69,13 @@ data-storage-series/
 cd /Users/kenneth/agent/article/data-storage-series
 
 # 1. 内容配图（Chrome + Pillow）
-python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py && python3 gen_04_figs.py && python3 gen_05_figs.py && python3 gen_06_figs.py && python3 gen_07_figs.py
+python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py && python3 gen_04_figs.py && python3 gen_05_figs.py && python3 gen_06_figs.py && python3 gen_07_figs.py && python3 gen_08_figs.py
 
 # 2. 封面
-python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py && python3 gen_04_cover.py && python3 gen_05_cover.py && python3 gen_06_cover.py && python3 gen_07_cover.py
+python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py && python3 gen_04_cover.py && python3 gen_05_cover.py && python3 gen_06_cover.py && python3 gen_07_cover.py && python3 gen_08_cover.py
 
 # 3. 公众号 HTML
-python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py && python3 build_04_html.py && python3 build_05_html.py && python3 build_06_html.py && python3 build_07_html.py
+python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py && python3 build_04_html.py && python3 build_05_html.py && python3 build_06_html.py && python3 build_07_html.py && python3 build_08_html.py
 ```
 
 配图规格沿用仓库约定：逻辑画布宽 560px、竖排单栏、正文 18–20px；Chrome 以 2x 渲染为 PNG，再缩到 1080 宽并输出 `web/*.jpg`。
@@ -152,7 +157,18 @@ python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py
 7. `fig7-hotspot-recovery.png` — 热点与故障恢复
 8. `fig8-rebalance-select.png` — 扩缩容决策
 
+## 第 8 篇的 8 张配图
+
+1. `fig1-cost-model.png` — 存储成本的六个因子
+2. `fig2-tiering.png` — 冷热分层
+3. `fig3-ttl-lifecycle.png` — TTL 与数据生命周期
+4. `fig4-compression.png` — 压缩：算法、级别与可压缩性
+5. `fig5-ec-dedup.png` — 纠删码、去重与副本
+6. `fig6-tiering-practice.png` — 四类场景的分层实践
+7. `fig7-cost-governance.png` — 成本治理闭环
+8. `fig8-storage-select.png` — 存储分层与冗余怎么选
+
 ## 口径说明
 
 - 本文系列机制为主、产品对照为辅，不锁定单个源码版本；涉及产品默认值/参数时只作示意，具体以对应版本文档为准。
-- 后续计划：冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。
+- 后续计划：三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。

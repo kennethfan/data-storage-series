@@ -10,7 +10,8 @@
 - 第 4 篇：[存储引擎：B+ 树、LSM 树与列存](./04-存储引擎.md) · [公众号 HTML](./04-存储引擎.html)
 - 第 5 篇：[缓存与高并发：多级缓存、热点与一致性](./05-缓存与高并发.md) · [公众号 HTML](./05-缓存与高并发.html)
 - 第 6 篇：[异步与削峰：队列、批量、背压与限流](./06-异步与削峰.md) · [公众号 HTML](./06-异步与削峰.html)
-- 当前进度：**6/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字、04 约 5809 中文字、05 约 5749 中文字、06 约 5681 中文字；共 48 张内容配图 + 6 张封面）
+- 第 7 篇：[弹性与再平衡：分裂、迁移、调度与流控](./07-弹性与再平衡.md) · [公众号 HTML](./07-弹性与再平衡.html)
+- 当前进度：**7/10 篇完成**（01 约 5969 中文字、02 约 5671 中文字、03 约 5620 中文字、04 约 5809 中文字、05 约 5749 中文字、06 约 5681 中文字、07 约 5796 中文字；共 56 张内容配图 + 7 张封面）
 - 日期：2026-12-30
 - 在线：<https://kennethfan.github.io/data-storage-series/>
 
@@ -45,10 +46,14 @@ data-storage-series/
 ├── 06-异步与削峰.md
 ├── 06-异步与削峰.html
 ├── 06-异步与削峰-figs/           # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
+├── 07-弹性与再平衡.src.md
+├── 07-弹性与再平衡.md
+├── 07-弹性与再平衡.html
+├── 07-弹性与再平衡-figs/         # 8 张内容配图 PNG（1080 宽）+ web/*.jpg + 封面
 ├── mobile_fig.py                  # 手机版 560px 竖排单栏配图公共库
-├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py / gen_04_figs.py / gen_05_figs.py / gen_06_figs.py        # 生成各篇 8 张内容配图
-├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py / gen_04_cover.py / gen_05_cover.py / gen_06_cover.py      # 生成封面（1880x800，另存 1080 宽）
-├── build_01_html.py / build_02_html.py / build_03_html.py / build_04_html.py / build_05_html.py / build_06_html.py    # 由 .md 生成 .html
+├── gen_01_figs.py / gen_02_figs.py / gen_03_figs.py / gen_04_figs.py / gen_05_figs.py / gen_06_figs.py / gen_07_figs.py        # 生成各篇 8 张内容配图
+├── gen_01_cover.py / gen_02_cover.py / gen_03_cover.py / gen_04_cover.py / gen_05_cover.py / gen_06_cover.py / gen_07_cover.py      # 生成封面（1880x800，另存 1080 宽）
+├── build_01_html.py / build_02_html.py / build_03_html.py / build_04_html.py / build_05_html.py / build_06_html.py / build_07_html.py    # 由 .md 生成 .html
 ├── index.html                     # 入口页（跳转到 00-索引.html）
 └── .nojekyll                      # GitHub Pages 配置
 ```
@@ -59,13 +64,13 @@ data-storage-series/
 cd /Users/kenneth/agent/article/data-storage-series
 
 # 1. 内容配图（Chrome + Pillow）
-python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py && python3 gen_04_figs.py && python3 gen_05_figs.py && python3 gen_06_figs.py
+python3 gen_01_figs.py && python3 gen_02_figs.py && python3 gen_03_figs.py && python3 gen_04_figs.py && python3 gen_05_figs.py && python3 gen_06_figs.py && python3 gen_07_figs.py
 
 # 2. 封面
-python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py && python3 gen_04_cover.py && python3 gen_05_cover.py && python3 gen_06_cover.py
+python3 gen_01_cover.py && python3 gen_02_cover.py && python3 gen_03_cover.py && python3 gen_04_cover.py && python3 gen_05_cover.py && python3 gen_06_cover.py && python3 gen_07_cover.py
 
 # 3. 公众号 HTML
-python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py && python3 build_04_html.py && python3 build_05_html.py && python3 build_06_html.py
+python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py && python3 build_04_html.py && python3 build_05_html.py && python3 build_06_html.py && python3 build_07_html.py
 ```
 
 配图规格沿用仓库约定：逻辑画布宽 560px、竖排单栏、正文 18–20px；Chrome 以 2x 渲染为 PNG，再缩到 1080 宽并输出 `web/*.jpg`。
@@ -136,7 +141,18 @@ python3 build_01_html.py && python3 build_02_html.py && python3 build_03_html.py
 7. `fig7-retry-idempotent.png` — 重试、幂等与死信
 8. `fig8-async-select.png` — 异步方案选型
 
+## 第 7 篇的 8 张配图
+
+1. `fig1-elasticity.png` — 弹性的三个维度
+2. `fig2-split-merge.png` — 分裂与合并
+3. `fig3-scale-out-flow.png` — 在线扩容迁移六步
+4. `fig4-scheduler.png` — 调度器闭环
+5. `fig5-throttle.png` — 流控与限速
+6. `fig6-migration-consistency.png` — 迁移一致性
+7. `fig7-hotspot-recovery.png` — 热点与故障恢复
+8. `fig8-rebalance-select.png` — 扩缩容决策
+
 ## 口径说明
 
 - 本文系列机制为主、产品对照为辅，不锁定单个源码版本；涉及产品默认值/参数时只作示意，具体以对应版本文档为准。
-- 后续计划：弹性调度、冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。
+- 后续计划：冷热分层、三种架构形态对照、选型与面试，详见 [00-系列总纲.md](./00-系列总纲.md)。
